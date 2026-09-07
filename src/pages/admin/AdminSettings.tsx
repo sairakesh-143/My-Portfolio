@@ -54,13 +54,13 @@ const AdminSettings = () => {
     toast.success("Settings saved successfully.");
   };
 
-  const handlePasswordChange = (e: React.FormEvent) => {
+  const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
     if (newPass !== confirmPass) {
       toast.error("New passwords do not match.");
       return;
     }
-    const res = authService.changePassword(currentPass, newPass);
+    const res = await authService.changePassword(currentPass, newPass);
     if (res.success) {
       toast.success(res.message);
       setCurrentPass("");

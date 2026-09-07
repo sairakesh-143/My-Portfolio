@@ -2,6 +2,7 @@ import { AdminSettingsConfig } from "./types";
 
 const AUTH_KEY = "rakesh_portfolio_admin_session_v2";
 const SETTINGS_KEY = "rakesh_portfolio_settings_v1";
+const PASSWORD_HASH_KEY = "rakesh_portfolio_admin_password_hash";
 
 // Default SHA-256 hash for secure verification (never stores plaintext)
 const DEFAULT_HASH = "f2a94ccda4a9db9a64cf9ed334843e5e604af2635e52408c464fcda64df69d2b";
@@ -47,6 +48,7 @@ export const authService = {
     try {
       const inputHash = await sha256(password);
       const configuredHash =
+        localStorage.getItem(PASSWORD_HASH_KEY) ||
         import.meta.env.VITE_ADMIN_PASSWORD_HASH ||
         (import.meta.env.VITE_ADMIN_PASSWORD ? await sha256(import.meta.env.VITE_ADMIN_PASSWORD) : null) ||
         DEFAULT_HASH;
@@ -100,5 +102,33 @@ export const authService = {
       name: settings.adminName,
       email: settings.adminEmail,
     };
+  },
+
+  async changePassword(currentPass: string, newPass: string): Promise<{ success: boolean; message: string }> {
+    if (!currentPass || !newPass) {
+      return { success: false, message: "Please provide both current and new passwords." };
+    }
+    if (newPass.trim().length < 6) {
+      return { success: false, message: "New password must be at least 6 characters long." };
+    }
+
+    try {
+      const currentHash = await sha256(currentPass);
+      const configuredHash =
+        localStorage.getItem(PASSWORD_HASH_KEY) ||
+        import.meta.env.VITE_ADMIN_PASSWORD_HASH ||
+        (import.meta.env.VITE_ADMIN_PASSWORD ? await sha256(import.meta.env.VITE_ADMIN_PASSWORD) : null) ||
+        DEFAULT_HASH;
+
+      if (currentHash !== configuredHash) {
+        return { success: false, message: "Current password is incorrect." };
+      }
+
+      const newHash = await sha256(newPass);
+      localStorage.setItem(PASSWORD_HASH_KEY, newHash);
+      return { success: true, message: "Admin password updated successfully." };
+    } catch {
+      return { success: false, message: "Failed to update password. Please try again." };
+    }
   },
 };
