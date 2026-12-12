@@ -1,17 +1,10 @@
 import { motion } from "framer-motion";
-import { Github, Star, GitFork, ExternalLink, Code2, Sparkles, Activity, CheckCircle2 } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { portfolioData } from "@/data/portfolioData";
 
-const languageColors: Record<string, string> = {
-  TypeScript: "bg-blue-400",
-  Python: "bg-amber-400",
-  JavaScript: "bg-yellow-400",
-  HTML: "bg-orange-500",
-};
-
 const GithubShowcase = () => {
-  const { githubShowcase } = portfolioData;
+  const { personal, projects } = portfolioData;
 
   return (
     <section id="github" className="py-20 md:py-28 relative">
@@ -41,7 +34,7 @@ const GithubShowcase = () => {
             asChild
           >
             <a
-              href={githubShowcase.profileUrl}
+              href={personal.github}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -52,40 +45,18 @@ const GithubShowcase = () => {
           </Button>
         </div>
 
-        {/* Stats Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-          {githubShowcase.stats.map((stat, idx) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="p-5 rounded-2xl bg-[#0b0f1d]/80 border border-white/[0.08] backdrop-blur-sm flex items-center justify-between"
-            >
-              <div>
-                <p className="text-xs font-mono text-slate-400">{stat.label}</p>
-                <p className="text-xl font-bold text-white mt-1">{stat.value}</p>
-              </div>
-              <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-amber-400">
-                <Activity className="w-4 h-4" />
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Repositories Grid */}
+        {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {githubShowcase.topRepos.map((repo, repoIdx) => (
+          {projects.map((project, projectIdx) => (
             <motion.a
-              key={repo.name}
-              href={repo.url}
+              key={project.id}
+              href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: repoIdx * 0.08 }}
+              transition={{ duration: 0.45, delay: projectIdx * 0.08 }}
               className="group relative p-6 sm:p-7 rounded-3xl bg-[#0b0f1d]/90 border border-white/[0.08] hover:border-amber-500/30 transition-all duration-300 shadow-xl flex flex-col justify-between"
             >
               <div>
@@ -93,33 +64,20 @@ const GithubShowcase = () => {
                   <div className="flex items-center gap-2">
                     <Github className="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-colors" />
                     <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
-                      {repo.name}
+                      {project.title}
                     </h3>
                   </div>
                   <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all" />
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-                  {repo.description}
+                  {project.description}
                 </p>
               </div>
 
               <div className="flex items-center justify-between pt-4 border-t border-white/[0.06] text-xs font-mono text-slate-400">
-                <div className="flex items-center gap-2">
-                  <span className={`w-2.5 h-2.5 rounded-full ${languageColors[repo.language] || "bg-indigo-400"}`} />
-                  <span className="text-slate-300 font-medium">{repo.language}</span>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-1 hover:text-amber-300 transition-colors">
-                    <Star className="w-3.5 h-3.5 text-amber-400" />
-                    {repo.stars}
-                  </span>
-                  <span className="flex items-center gap-1 hover:text-indigo-300 transition-colors">
-                    <GitFork className="w-3.5 h-3.5 text-indigo-400" />
-                    {repo.forks}
-                  </span>
-                </div>
+                <span className="text-slate-300 font-medium">{project.category}</span>
+                <span>{project.tags.slice(0, 3).join(" · ")}</span>
               </div>
             </motion.a>
           ))}

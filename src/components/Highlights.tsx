@@ -1,21 +1,16 @@
 import { motion } from "framer-motion";
-import { Code2, Brain, Layers, GraduationCap, ArrowUpRight } from "lucide-react";
+import { Code2, Brain, Layers, GraduationCap } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 
-const iconMap: Record<string, React.ElementType> = {
-  Code2,
-  Brain,
-  Layers,
-  GraduationCap,
-};
+const highlightIcons = [Code2, Brain, Layers, GraduationCap];
 
 const Highlights = () => {
   return (
     <section className="py-8 relative z-20">
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-          {portfolioData.highlights.map((item, index) => {
-            const Icon = iconMap[item.icon] || Code2;
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+          {portfolioData.personal.stats.map((item, index) => {
+            const Icon = highlightIcons[index] || Code2;
             return (
               <motion.div
                 key={item.label}

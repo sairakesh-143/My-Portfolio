@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
-import { Brain, Laptop, BarChart3, CheckCircle2, ArrowRight } from "lucide-react";
+import { Brain, Globe, Zap, ArrowRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 
 const iconMap: Record<string, React.ElementType> = {
   Brain,
-  Laptop,
-  BarChart3,
+  Globe,
+  Zap,
 };
 
 const WhatIBuild = () => {
@@ -32,8 +32,8 @@ const WhatIBuild = () => {
 
         {/* 3 Pillars Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-          {portfolioData.whatIBuild.map((item, index) => {
-            const Icon = iconMap[item.icon] || Laptop;
+          {portfolioData.whatIDo.map((item, index) => {
+            const Icon = iconMap[item.icon] || Globe;
             return (
               <motion.div
                 key={item.id}
@@ -52,9 +52,6 @@ const WhatIBuild = () => {
                     <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/[0.1] group-hover:border-amber-500/40 flex items-center justify-center text-amber-400 shadow-inner group-hover:scale-105 transition-all">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="px-3 py-1 rounded-full text-[11px] font-mono text-slate-400 bg-white/[0.03] border border-white/[0.06]">
-                      {item.tag}
-                    </span>
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-amber-300 transition-colors">
@@ -65,15 +62,6 @@ const WhatIBuild = () => {
                     {item.description}
                   </p>
 
-                  {/* Bullet Points */}
-                  <div className="space-y-2.5 pt-4 border-t border-white/[0.06]">
-                    {item.points.map((point) => (
-                      <div key={point} className="flex items-start gap-2.5 text-xs text-slate-300">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                        <span className="leading-snug">{point}</span>
-                      </div>
-                    ))}
-                  </div>
                 </div>
 
                 <div className="pt-6 mt-6 border-t border-white/[0.05]">
