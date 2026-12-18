@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Download, Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { portfolioData } from "@/data/portfolioData";
 
 const navItems = [
   { href: "#home", label: "Home" },
@@ -11,6 +10,8 @@ const navItems = [
   { href: "#journey", label: "Journey" },
   { href: "#contact", label: "Contact" },
 ];
+
+const resumeUrl = "/resume.pdf";
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -94,13 +95,12 @@ export default function Navigation() {
               <span>Open to Internships</span>
             </span>
             <a
-              href={portfolioData.personal.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
+              href={resumeUrl}
+              download
               className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide rounded-xl bg-gradient-to-r from-purple-600 via-purple-500 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white shadow-md shadow-purple-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Resume</span>
+              <span>Download Resume</span>
             </a>
           </div>
         </nav>
@@ -108,13 +108,12 @@ export default function Navigation() {
         {/* Mobile Action + Hamburger Button */}
         <div className="flex items-center gap-2.5 md:hidden">
           <a
-            href={portfolioData.personal.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
+            href={resumeUrl}
+            download
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-purple-600/80 hover:bg-purple-600 text-white border border-purple-400/30"
           >
             <Download className="w-3 h-3" />
-            <span>Resume</span>
+            <span>Download</span>
           </a>
           <button
             type="button"
@@ -162,9 +161,8 @@ export default function Navigation() {
 
               <div className="pt-4 mt-2 border-t border-slate-800/80">
                 <a
-                  href={portfolioData.personal.resumeUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                  href={resumeUrl}
+                  download
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm font-semibold shadow-lg shadow-purple-500/25"
                 >
